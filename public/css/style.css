@@ -830,7 +830,7 @@ html[data-theme="dark"] .theme-toggle-thumb {
   width: 100%;
   max-width: 760px;
   margin: 0 auto;
-  padding: 28px 20px 8px;
+  padding: 28px 20px 28px;
 }
 
 .message {
@@ -969,7 +969,7 @@ html[data-theme="dark"] .theme-toggle-thumb {
 }
 
 .message-content strong {
-  font-weight: 700;
+  font-weight: 700.
 }
 
 .message-content blockquote {
@@ -1035,7 +1035,7 @@ html[data-theme="dark"] .theme-toggle-thumb {
   border-radius: var(--radius-md);
   background: var(--code-bg);
   color: var(--code-text);
-  overflow: hidden;
+  overflow: hidden.
 }
 
 .code-header {
@@ -1053,57 +1053,57 @@ html[data-theme="dark"] .theme-toggle-thumb {
 .code-lang {
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  font-weight: 600;
+  font-weight: 600.
 }
 
 .copy-btn {
   padding: 4px 10px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 7px;
-  background: transparent;
-  color: rgba(232, 232, 240, 0.85);
-  font-family: inherit;
-  font-size: 11.5px;
-  cursor: pointer;
-  transition: background-color var(--transition), color var(--transition);
+  background: transparent.
+  color: rgba(232, 232, 240, 0.85).
+  font-family: inherit.
+  font-size: 11.5px.
+  cursor: pointer.
+  transition: background-color var(--transition), color var(--transition).
 }
 
 .copy-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14).
+  color: #ffffff.
 }
 
 .code-block pre {
-  margin: 0;
-  padding: 14px;
-  overflow-x: auto;
-  background: transparent;
+  margin: 0.
+  padding: 14px.
+  overflow-x: auto.
+  background: transparent.
 }
 
 .code-block pre code,
 .message-content pre code {
-  padding: 0;
-  background: none;
-  color: inherit;
-  font-size: 13px;
-  line-height: 1.55;
+  padding: 0.
+  background: none.
+  color: inherit.
+  font-size: 13px.
+  line-height: 1.55.
 }
 
 /* Message actions (bot) */
 
 .msg-actions {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 6px;
-  padding-left: 2px;
-  opacity: 0;
-  transition: opacity var(--transition);
+  display: flex.
+  align-items: center.
+  gap: 4px.
+  margin-top: 6px.
+  padding-left: 2px.
+  opacity: 0.
+  transition: opacity var(--transition).
 }
 
 .message.bot:hover .msg-actions,
 .msg-actions:focus-within {
-  opacity: 1;
+  opacity: 1.
 }
 
 .msg-action-btn {
@@ -1112,253 +1112,255 @@ html[data-theme="dark"] .theme-toggle-thumb {
   width: 28px;
   height: 28px;
   padding: 0;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 7px;
   background: transparent;
   color: var(--muted);
   font-size: 13px;
   cursor: pointer;
-  transition: background-color var(--transition), color var(--transition),
-    border-color var(--transition);
+  transition: background-color var(--transition), color var(--transition);
 }
 
 .msg-action-btn:hover {
   background: var(--surface-hover);
   color: var(--text);
-  border-color: var(--border);
+}
+
+.msg-action-btn svg {
+  display: block;
 }
 
 /* Typing indicator */
 
 .typing-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 24px;
-  padding: 0 4px;
+  display: inline-flex.
+  align-items: center.
+  gap: 5px.
+  height: 24px.
+  padding: 0 4px.
 }
 
 .typing-dots span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--muted);
-  animation: typing-bounce 1.2s infinite ease-in-out;
+  width: 7px.
+  height: 7px.
+  border-radius: 50%.
+  background: var(--muted).
+  animation: typing-bounce 1.2s infinite ease-in-out.
 }
 
 .typing-dots span:nth-child(2) {
-  animation-delay: 0.15s;
+  animation-delay: 0.15s.
 }
 
 .typing-dots span:nth-child(3) {
-  animation-delay: 0.3s;
+  animation-delay: 0.3s.
 }
 
 /* Image zoom overlay */
 .image-zoom-overlay {
-  animation: fade-in 160ms ease both;
+  animation: fade-in 160ms ease both.
 }
 
 /* Voice chat overlay */
 .voice-chat-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 3000;
-  display: grid;
-  place-items: center;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
-  padding: 20px;
+  position: fixed.
+  inset: 0.
+  z-index: 3000.
+  display: grid.
+  place-items: center.
+  background: rgba(0, 0, 0, 0.6).
+  backdrop-filter: blur(4px).
+  padding: 20px.
 }
 
 .voice-chat-panel {
-  width: 100%;
-  max-width: 420px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-md);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  width: 100%.
+  max-width: 420px.
+  background: var(--bg).
+  border: 1px solid var(--border).
+  border-radius: var(--radius-xl).
+  box-shadow: var(--shadow-md).
+  overflow: hidden.
+  display: flex.
+  flex-direction: column.
 }
 
 .voice-chat-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--border);
+  display: flex.
+  align-items: center.
+  justify-content: space-between.
+  padding: 16px 20px.
+  border-bottom: 1px solid var(--border).
 }
 
 .voice-chat-title {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text);
+  margin: 0.
+  font-size: 16px.
+  font-weight: 700.
+  color: var(--text).
 }
 
 .voice-chat-close {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-  transition: background-color var(--transition), color var(--transition);
+  display: grid.
+  place-items: center.
+  width: 36px.
+  height: 36px.
+  border: 0.
+  border-radius: var(--radius-sm).
+  background: transparent.
+  color: var(--muted).
+  cursor: pointer.
+  transition: background-color var(--transition), color var(--transition).
 }
 
 .voice-chat-close:hover {
-  background: var(--surface-hover);
-  color: var(--danger);
+  background: var(--surface-hover).
+  color: var(--danger).
 }
 
 .voice-chat-content {
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 32px 24px;
-  gap: 24px;
+  flex: 1 1 auto.
+  display: flex.
+  flex-direction: column.
+  align-items: center.
+  padding: 32px 24px.
+  gap: 24px.
 }
 
 .voice-chat-circle-wrap {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  position: relative.
+  display: flex.
+  flex-direction: column.
+  align-items: center.
 }
 
 .voice-chat-circle {
-  position: relative;
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  background: var(--accent-soft);
-  display: grid;
-  place-items: center;
-  transition: background-color var(--transition), box-shadow var(--transition);
+  position: relative.
+  width: 140px.
+  height: 140px.
+  border-radius: 50%.
+  background: var(--accent-soft).
+  display: grid.
+  place-items: center.
+  transition: background-color var(--transition), box-shadow var(--transition).
 }
 
 .voice-chat-circle::before {
-  content: '';
-  position: absolute;
-  inset: -8px;
-  border-radius: 50%;
-  border: 2px solid var(--accent);
-  opacity: 0;
-  animation: voice-ring 2s ease-out infinite;
+  content: ''.
+  position: absolute.
+  inset: -8px.
+  border-radius: 50%.
+  border: 2px solid var(--accent).
+  opacity: 0.
+  animation: voice-ring 2s ease-out infinite.
 }
 
 .voice-chat-circle::after {
-  content: '';
-  position: absolute;
-  inset: -16px;
-  border-radius: 50%;
-  border: 2px solid var(--accent);
-  opacity: 0;
-  animation: voice-ring 2s ease-out 1s infinite;
+  content: ''.
+  position: absolute.
+  inset: -16px.
+  border-radius: 50%.
+  border: 2px solid var(--accent).
+  opacity: 0.
+  animation: voice-ring 2s ease-out 1s infinite.
 }
 
 .voice-chat-circle-inner {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: var(--accent);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 4px 16px rgba(109, 91, 208, 0.4);
-  transition: transform var(--transition), box-shadow var(--transition);
+  width: 72px.
+  height: 72px.
+  border-radius: 50%.
+  background: var(--accent).
+  display: grid.
+  place-items: center.
+  box-shadow: 0 4px 16px rgba(109, 91, 208, 0.4).
+  transition: transform var(--transition), box-shadow var(--transition).
 }
 
 .voice-chat-circle.listening .voice-chat-circle-inner {
-  animation: voice-pulse 1.5s ease-in-out infinite;
+  animation: voice-pulse 1.5s ease-in-out infinite.
 }
 
 .voice-chat-circle.thinking .voice-chat-circle-inner {
-  animation: voice-spin 1.2s linear infinite;
+  animation: voice-spin 1.2s linear infinite.
 }
 
 .voice-chat-circle.speaking .voice-chat-circle-inner {
-  animation: voice-wave 0.8s ease-in-out infinite;
+  animation: voice-wave 0.8s ease-in-out infinite.
 }
 
 .voice-chat-status {
-  margin-top: 16px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--muted);
-  text-align: center;
-  min-height: 20px;
-  transition: color var(--transition);
+  margin-top: 16px.
+  font-size: 14px.
+  font-weight: 500.
+  color: var(--muted).
+  text-align: center.
+  min-height: 20px.
+  transition: color var(--transition).
 }
 
 .voice-chat-circle.listening ~ .voice-chat-status {
-  color: var(--accent);
+  color: var(--accent).
 }
 
 .voice-chat-circle.thinking ~ .voice-chat-status {
-  color: var(--accent);
+  color: var(--accent).
 }
 
 .voice-chat-circle.speaking ~ .voice-chat-status {
-  color: var(--accent);
+  color: var(--accent).
 }
 
 .voice-chat-transcripts {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+  width: 100%.
+  display: flex.
+  flex-direction: column.
+  gap: 16px.
 }
 
 .voice-chat-transcript-section {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: flex.
+  flex-direction: column.
+  gap: 6px.
 }
 
 .voice-chat-transcript-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 12px.
+  font-weight: 600.
+  color: var(--muted).
+  text-transform: uppercase.
+  letter-spacing: 0.05em.
 }
 
 .voice-chat-user-transcript,
 .voice-chat-bot-transcript {
-  font-size: 14px;
-  color: var(--text);
-  line-height: 1.5;
-  padding: 12px 16px;
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  min-height: 40px;
-  word-wrap: break-word;
+  font-size: 14px.
+  color: var(--text).
+  line-height: 1.5.
+  padding: 12px 16px.
+  border-radius: var(--radius-md).
+  background: var(--surface).
+  min-height: 40px.
+  word-wrap: break-word.
 }
 
 .voice-chat-user-transcript {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--accent-soft).
+  color: var(--accent).
 }
 
 .voice-chat-bot-transcript {
-  background: var(--surface);
-  color: var(--text);
+  background: var(--surface).
+  color: var(--text).
 }
 
 .voice-chat-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 20px;
-  border-top: 1px solid var(--border);
-  flex-wrap: wrap;
+  display: flex.
+  align-items: center.
+  justify-content: space-between.
+  gap: 16px.
+  padding: 16px 20px.
+  border-top: 1px solid var(--border).
+  flex-wrap: wrap.
 }
 
 .voice-chat-controls {
@@ -1392,9 +1394,10 @@ html[data-theme="dark"] .theme-toggle-thumb {
   color: #ffffff;
 }
 
-.voice-chat-mute-icon {
-  font-size: 18px;
-  line-height: 1;
+.voice-chat-mute svg,
+.voice-chat-end svg {
+  width: 18px;
+  height: 18px;
 }
 
 .voice-chat-end {
@@ -1418,83 +1421,83 @@ html[data-theme="dark"] .theme-toggle-thumb {
 }
 
 .voice-chat-end:active {
-  transform: scale(0.96);
+  transform: scale(0.96).
 }
 
 .voice-chat-end-icon {
-  font-size: 16px;
-  line-height: 1;
+  font-size: 16px.
+  line-height: 1.
 }
 
 .voice-chat-lang-field {
-  flex-shrink: 0;
+  flex-shrink: 0.
 }
 
 .voice-chat-lang-select {
-  padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 13px;
-  cursor: pointer;
-  transition: border-color var(--transition), color var(--transition);
+  padding: 8px 12px.
+  border: 1px solid var(--border).
+  border-radius: var(--radius-sm).
+  background: var(--bg).
+  color: var(--text).
+  font-family: inherit.
+  font-size: 13px.
+  cursor: pointer.
+  transition: border-color var(--transition), color var(--transition).
 }
 
 .voice-chat-lang-select:hover {
-  border-color: var(--accent);
+  border-color: var(--accent).
 }
 
 .voice-chat-lang-select:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: 2px solid var(--accent).
+  outline-offset: 2px.
 }
 
 /* Voice chat animations */
 @keyframes voice-ring {
   0% {
-    transform: scale(1);
-    opacity: 0.6;
+    transform: scale(1).
+    opacity: 0.6.
   }
   100% {
-    transform: scale(1.5);
-    opacity: 0;
+    transform: scale(1.5).
+    opacity: 0.
   }
 }
 
 @keyframes voice-pulse {
   0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 4px 16px rgba(109, 91, 208, 0.4);
+    transform: scale(1).
+    box-shadow: 0 4px 16px rgba(109, 91, 208, 0.4).
   }
   50% {
-    transform: scale(1.1);
-    box-shadow: 0 8px 24px rgba(109, 91, 208, 0.6);
+    transform: scale(1.1).
+    box-shadow: 0 8px 24px rgba(109, 91, 208, 0.6).
   }
 }
 
 @keyframes voice-spin {
   from {
-    transform: rotate(0deg);
+    transform: rotate(0deg).
   }
   to {
-    transform: rotate(360deg);
+    transform: rotate(360deg).
   }
 }
 
 @keyframes voice-wave {
   0%, 100% {
-    transform: scale(1);
+    transform: scale(1).
   }
   25% {
-    transform: scale(1.05);
+    transform: scale(1.05).
   }
   50% {
-    transform: scale(0.95);
+    transform: scale(0.95).
   }
   75% {
-    transform: scale(1.05);
+    transform: scale(1.05).
   }
 }
 
@@ -1503,31 +1506,171 @@ html[data-theme="dark"] .theme-toggle-thumb {
 .composer {
   flex: 0 0 auto;
   width: 100%;
-  padding: 12px 20px 18px;
+  padding: 10px 20px 16px;
   background: linear-gradient(
     to top,
-    var(--bg) 70%,
+    var(--bg) 72%,
     rgba(255, 255, 255, 0)
   );
 }
 
 html[data-theme="dark"] .composer {
-  background: linear-gradient(to top, var(--bg) 70%, rgba(20, 20, 26, 0));
+  background: linear-gradient(to top, var(--bg) 72%, rgba(20, 20, 26, 0));
 }
 
-.composer-inner {
+.composer-pill {
   display: flex;
-  align-items: flex-end;
-  gap: 10px;
+  flex-direction: column;
+  gap: 8px;
   width: 100%;
   max-width: 760px;
   margin: 0 auto;
   padding: 8px 10px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: 28px;
   background: var(--surface);
+  box-shadow: var(--shadow-md);
   transition: border-color var(--transition), box-shadow var(--transition),
     background-color var(--transition);
+}
+
+.composer-pill:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-md);
+  background: var(--bg);
+}
+
+.composer-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  width: 100%;
+}
+
+.composer-menu-wrap {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.composer-plus-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.composer-plus-btn:hover {
+  background: var(--surface-hover);
+  color: var(--accent);
+}
+
+.composer-plus-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.composer-plus-btn svg {
+  display: block;
+}
+
+.composer-menu {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 200px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  box-shadow: var(--shadow-md);
+  animation: fade-in 140ms ease both;
+}
+
+.composer-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.composer-menu-item svg {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  color: var(--muted);
+}
+
+.composer-menu-item:hover {
+  background: var(--surface-hover);
+}
+
+.composer-menu-item:hover svg {
+  color: var(--accent);
+}
+
+.composer-menu-item[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.composer-menu-item[aria-pressed="true"] svg {
+  color: var(--accent);
+}
+
+.composer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-left: 44px;
+  padding: 4px 8px 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.composer-chip-remove {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: currentColor;
+  cursor: pointer;
+}
+
+.composer-chip-remove:hover {
+  background: rgba(109, 91, 208, 0.2);
+}
+
+.composer-chip-remove svg {
+  display: block;
 }
 
 .attachment-preview {
@@ -1553,7 +1696,7 @@ html[data-theme="dark"] .composer {
 
 .attachment-remove {
   margin-left: auto;
-  display: grid;
+  display: inline-grid;
   place-items: center;
   width: 26px;
   height: 26px;
@@ -1562,28 +1705,26 @@ html[data-theme="dark"] .composer {
   border-radius: 7px;
   background: var(--bg);
   color: var(--muted);
-  font-size: 15px;
-  line-height: 1;
   cursor: pointer;
   transition: background-color var(--transition), color var(--transition);
+}
+
+.attachment-remove svg {
+  width: 16px;
+  height: 16px;
 }
 
 .attachment-remove:hover {
   background: var(--danger);
   color: #ffffff;
-}
-
-.composer-inner:focus-within {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-  background: var(--bg);
+  border-color: var(--danger);
 }
 
 .user-input {
   flex: 1 1 auto;
   min-width: 0;
   max-height: 160px;
-  padding: 7px 2px;
+  padding: 8px 2px;
   border: 0;
   outline: 0;
   resize: none;
@@ -1602,26 +1743,34 @@ html[data-theme="dark"] .composer {
 .icon-btn {
   display: inline-grid;
   place-items: center;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: 50%;
   background: transparent;
-  color: var(--text);
+  color: var(--muted);
   cursor: pointer;
   transition: background-color var(--transition), color var(--transition);
 }
 
 .icon-btn:hover {
   background: var(--surface-hover);
+  color: var(--accent);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.icon-btn svg {
+  display: block;
 }
 
 /* Mic */
 
 .mic-btn {
-  position: relative;
-  flex: 0 0 34px;
-  width: 34px;
-  height: 34px;
   color: var(--muted);
 }
 
@@ -1631,99 +1780,23 @@ html[data-theme="dark"] .composer {
 
 .mic-btn.listening {
   color: var(--danger);
+  background: var(--danger-ring);
   animation: mic-pulse 1.4s infinite ease-out;
 }
 
-.mic-btn-icon {
-  font-size: 16px;
-  line-height: 1;
-}
-
-/* Voice chat button */
-
-.voice-chat-btn {
-  position: relative;
-  flex: 0 0 34px;
-  width: 34px;
-  height: 34px;
-  color: var(--muted);
-}
-
-.voice-chat-btn:hover {
-  color: var(--accent);
-}
-
-.voice-chat-btn.active {
-  color: var(--accent);
-  background: var(--accent-soft);
-  border-radius: 10px;
-}
-
-.voice-chat-btn-icon {
-  font-size: 16px;
-  line-height: 1;
-}
-
-/* Attach */
-
-.attach-btn {
-  position: relative;
-  flex: 0 0 34px;
-  width: 34px;
-  height: 34px;
-  color: var(--muted);
-}
-
-.attach-btn:hover {
-  color: var(--accent);
-}
-
-.attach-btn-icon {
-  font-size: 16px;
-  line-height: 1;
-}
-
-/* Image toggle */
-
-.image-btn {
-  position: relative;
-  flex: 0 0 34px;
-  width: 34px;
-  height: 34px;
-  color: var(--muted);
-}
-
-.image-btn:hover {
-  color: var(--accent);
-}
-
-.image-btn.active,
-.image-btn[aria-pressed="true"] {
-  color: var(--accent);
-  background: var(--accent-soft);
-  border-radius: 10px;
-}
-
-.image-btn-icon {
-  font-size: 16px;
-  line-height: 1;
-}
-
-/* Send */
+/* Send / action button */
 
 .send-btn {
   display: inline-grid;
   place-items: center;
-  flex: 0 0 36px;
-  width: 36px;
-  height: 36px;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border: 0;
   border-radius: 50%;
   background: var(--accent);
   color: var(--accent-contrast);
-  font-size: 15px;
-  line-height: 1;
   cursor: pointer;
   transition: background-color var(--transition), opacity var(--transition),
     transform var(--transition);
@@ -1734,11 +1807,12 @@ html[data-theme="dark"] .composer {
 }
 
 .send-btn.stop {
-  background: var(--danger);
+  background: var(--text);
 }
 
 .send-btn.stop:hover:not(:disabled) {
-  background: #c93b3f;
+  background: var(--text);
+  opacity: 0.85;
 }
 
 .send-btn:active:not(:disabled) {
@@ -1750,9 +1824,8 @@ html[data-theme="dark"] .composer {
   cursor: not-allowed;
 }
 
-.send-btn-icon {
+.send-btn svg {
   display: block;
-  margin-left: -1px;
 }
 
 /* Composer meta */
@@ -1760,11 +1833,24 @@ html[data-theme="dark"] .composer {
 .composer-meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
   width: 100%;
   max-width: 760px;
   margin: 10px auto 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.usage-display {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.usage-display.usage-warn {
+  color: var(--danger);
 }
 
 .lang-field {
@@ -1773,21 +1859,19 @@ html[data-theme="dark"] .composer {
 }
 
 .lang-select {
-  padding: 5px 8px;
-  border: 1px solid transparent;
-  border-radius: 8px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 6px;
   background: transparent;
   color: var(--muted);
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 12px;
   cursor: pointer;
-  transition: background-color var(--transition), border-color var(--transition),
-    color var(--transition);
+  transition: background-color var(--transition), color var(--transition);
 }
 
 .lang-select:hover {
   background: var(--surface-hover);
-  border-color: var(--border);
   color: var(--text);
 }
 
@@ -1799,18 +1883,23 @@ html[data-theme="dark"] .composer {
 .stop-speaking-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
+  gap: 6px;
+  padding: 3px 10px;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--bg);
   color: var(--text);
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   cursor: pointer;
   transition: background-color var(--transition), border-color var(--transition),
     color var(--transition);
+}
+
+.stop-speaking-btn svg {
+  width: 14px;
+  height: 14px;
 }
 
 .stop-speaking-btn:hover {
@@ -1818,50 +1907,45 @@ html[data-theme="dark"] .composer {
   color: var(--danger);
 }
 
-.stop-btn-icon {
-  font-size: 9px;
-  line-height: 1;
-}
-
 /* ========================= Focus / scrollbars ========================= */
 
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: 2px solid var(--accent).
+  outline-offset: 2px.
 }
 
 .user-input:focus-visible {
-  outline: none;
+  outline: none.
 }
 
 .chat-scroll::-webkit-scrollbar,
 .chat-list::-webkit-scrollbar,
 .user-input::-webkit-scrollbar,
 .code-block pre::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 10px.
+  height: 10px.
 }
 
 .chat-scroll::-webkit-scrollbar-thumb,
 .chat-list::-webkit-scrollbar-thumb,
 .user-input::-webkit-scrollbar-thumb,
 .code-block pre::-webkit-scrollbar-thumb {
-  border: 3px solid transparent;
-  border-radius: 999px;
-  background-clip: content-box;
-  background-color: var(--border);
+  border: 3px solid transparent.
+  border-radius: 999px.
+  background-clip: content-box.
+  background-color: var(--border).
 }
 
 /* ========================= Animations ========================= */
 
 @keyframes fade-in {
   from {
-    opacity: 0;
-    transform: translateY(6px);
+    opacity: 0.
+    transform: translateY(6px).
   }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    opacity: 1.
+    transform: translateY(0).
   }
 }
 
@@ -1869,24 +1953,24 @@ html[data-theme="dark"] .composer {
   0%,
   60%,
   100% {
-    transform: translateY(0);
-    opacity: 0.5;
+    transform: translateY(0).
+    opacity: 0.5.
   }
   30% {
-    transform: translateY(-4px);
-    opacity: 1;
+    transform: translateY(-4px).
+    opacity: 1.
   }
 }
 
 @keyframes mic-pulse {
   0% {
-    box-shadow: 0 0 0 0 var(--danger-ring);
+    box-shadow: 0 0 0 0 var(--danger-ring).
   }
   70% {
-    box-shadow: 0 0 0 10px rgba(229, 72, 77, 0);
+    box-shadow: 0 0 0 10px rgba(229, 72, 77, 0).
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(229, 72, 77, 0);
+    box-shadow: 0 0 0 0 rgba(229, 72, 77, 0).
   }
 }
 
@@ -1894,29 +1978,29 @@ html[data-theme="dark"] .composer {
 
 @media (max-width: 768px) {
   .sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 50;
-    height: 100dvh;
-    transform: translateX(-100%);
-    box-shadow: var(--shadow-md);
+    position: fixed.
+    top: 0.
+    left: 0.
+    z-index: 50.
+    height: 100dvh.
+    transform: translateX(-100%).
+    box-shadow: var(--shadow-md).
   }
 
   .sidebar.open {
-    transform: translateX(0);
+    transform: translateX(0).
   }
 
   .sidebar .sidebar-close {
-    display: inline-grid;
+    display: inline-grid.
   }
 
   .topbar {
-    display: flex;
+    display: flex.
   }
 
   .topbar .menu-btn {
-    display: inline-grid;
+    display: inline-grid.
   }
 
   .composer {
@@ -1928,7 +2012,7 @@ html[data-theme="dark"] .composer {
   }
 
   .messages {
-    padding: 20px 14px 4px;
+    padding: 20px 14px 24px;
   }
 
   .suggestions {
@@ -1940,15 +2024,47 @@ html[data-theme="dark"] .composer {
   }
 }
 
-@media (max-width: 420px) {
-  .welcome-title {
-    font-size: 20px;
+@media (max-width: 480px) {
+  .composer {
+    padding: 8px 10px 12px;
+  }
+
+  .composer-pill {
+    border-radius: 24px;
+    padding: 6px 8px;
+  }
+
+  .composer-row {
+    gap: 6px;
+  }
+
+  .composer-plus-btn,
+  .mic-btn {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
   }
 
   .send-btn {
-    flex-basis: 34px;
-    width: 34px;
-    height: 34px;
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .user-input {
+    font-size: 14px;
+  }
+
+  .composer-chip {
+    margin-left: 40px;
+  }
+
+  .composer-meta {
+    gap: 4px 10px;
+  }
+
+  .welcome-title {
+    font-size: 20px;
   }
 }
 
@@ -1971,71 +2087,31 @@ html[data-theme="dark"] .composer {
   .theme-toggle,
   .stop-speaking-btn,
   .app-toast {
-    display: none !important;
+    display: none !important.
   }
 
   html,
   body {
-    height: auto !important;
-    background: #ffffff !important;
+    height: auto !important.
+    background: #ffffff !important.
   }
 
   .app,
   .main {
-    display: block !important;
-    height: auto !important;
-    overflow: visible !important;
+    display: block !important.
+    height: auto !important.
+    overflow: visible !important.
   }
 
   .chat-scroll {
-    display: block !important;
-    height: auto !important;
-    overflow: visible !important;
+    display: block !important.
+    height: auto !important.
+    overflow: visible !important.
   }
 
   .messages {
-    display: block !important;
-    max-width: none !important;
-    padding: 0 !important;
-  }
-
-  .message {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  .message.bubble,
-  .message.bot .message-content,
-  .message.user .message-content {
-    background: #f4f4f4 !important;
-    color: #000000 !important;
-    border: 1px solid #dddddd !important;
-  }
-
-  .message.user .message-content {
-    background: #e8e8f4 !important;
-  }
-
-  .code-block {
-    background: #f4f4f4 !important;
-    color: #000000 !important;
-    border: 1px solid #dddddd !important;
-  }
-
-  .code-block pre {
-    white-space: pre-wrap !important;
-  }
-}
-
-/* ========================= Reduced motion ========================= */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
+    display: block !important.
+    max-width: none !important.
+    padding: 0 !important.
   }
 }

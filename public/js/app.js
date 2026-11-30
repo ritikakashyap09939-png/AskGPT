@@ -126,15 +126,11 @@ document.addEventListener('DOMContentLoaded', function () {
     var imageLimit = usageData.imageLimit || 0;
     var resetAt = usageData.resetAt;
 
-    // Determine if we're near limit (last 5)
     var chatNearLimit = chatLimit > 0 && (chatLimit - chatUsed) <= 5;
     var imageNearLimit = imageLimit > 0 && (imageLimit - imageUsed) <= 5;
 
-    var chatText = chatUsed + ' / ' + chatLimit + ' chats';
-    var imageText = imageUsed + ' / ' + imageLimit + ' images';
-
-    var html = '<div class="usage-chat' + (chatNearLimit ? ' usage-warn' : '') + '">' + chatText + '</div>';
-    html += '<div class="usage-image' + (imageNearLimit ? ' usage-warn' : '') + '">' + imageText + '</div>';
+    var text = 'Aaj: ' + chatUsed + '/' + chatLimit + ' chats, ' +
+      imageUsed + '/' + imageLimit + ' images';
 
     if (resetAt) {
       var resetDate = new Date(resetAt);
@@ -143,15 +139,16 @@ document.addEventListener('DOMContentLoaded', function () {
       var hours = Math.floor(diffMs / (1000 * 60 * 60));
       var minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
       if (hours > 0) {
-        html += '<div class="usage-reset">Resets in ' + hours + 'h ' + minutes + 'm</div>';
+        text += ' · Resets in ' + hours + 'h ' + minutes + 'm';
       } else if (minutes > 0) {
-        html += '<div class="usage-reset">Resets in ' + minutes + 'm</div>';
+        text += ' · Resets in ' + minutes + 'm';
       } else {
-        html += '<div class="usage-reset">Resets soon</div>';
+        text += ' · Resets soon';
       }
     }
 
-    displayEl.innerHTML = html;
+    displayEl.textContent = text;
+    displayEl.classList.toggle('usage-warn', chatNearLimit || imageNearLimit);
     displayEl.hidden = false;
   }
 
@@ -508,6 +505,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     clearAttachment();
     updateSendState();
+    updateImageModeChip();
 
     UI.renderMessages([]);
     UI.showWelcome(true);
@@ -517,33 +515,56 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // ---------------------- Composer state ----------------------
 
-  function updateSendState() {
+  var ACTION_ICONS = {
+    audio: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10v3"></path><path d="M6 6v12"></path><path d="M10 3v18"></path><path d="M14 8v8"></path><path d="M18 5v14"></path><path d="M22 10v4"></path></svg>',
+    arrowUp: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>',
+    stop: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"></rect></svg>'
+  };
+
+  function updateActionButton() {
     var input = $('user-input');
     var sendBtn = $('send-btn');
     if (!sendBtn) return;
 
-    if (sendBtn.classList.contains('stop')) {
-      sendBtn.disabled = false;
+    var streaming = sendBtn.classList.contains('stop');
+    var hasContent = !!((input && input.value.trim()) || pendingImage);
+
+    sendBtn.disabled = false;
+
+    if (streaming) {
+      sendBtn.setAttribute('aria-label', 'Stop generating');
+      sendBtn.setAttribute('title', 'Stop generating');
+      sendBtn.innerHTML = ACTION_ICONS.stop;
       return;
     }
 
-    sendBtn.disabled = !((input && input.value.trim()) || pendingImage);
+    if (hasContent) {
+      sendBtn.setAttribute('aria-label', 'Send message');
+      sendBtn.setAttribute('title', 'Send message');
+      sendBtn.innerHTML = ACTION_ICONS.arrowUp;
+    } else {
+      sendBtn.setAttribute('aria-label', 'Start voice conversation');
+      sendBtn.setAttribute('title', 'Start voice conversation');
+      sendBtn.innerHTML = ACTION_ICONS.audio;
+    }
+  }
+
+  function updateSendState() {
+    updateActionButton();
   }
 
   function setStopMode(active) {
     var sendBtn = $('send-btn');
     if (!sendBtn) return;
 
-    if (active) {
-      sendBtn.classList.add('stop');
-      sendBtn.disabled = false;
-      sendBtn.setAttribute('aria-label', 'Stop generating');
-      sendBtn.innerHTML = '<span class="send-btn-icon" aria-hidden="true">\u25A0</span>';
-    } else {
-      sendBtn.classList.remove('stop');
-      sendBtn.setAttribute('aria-label', 'Send message');
-      sendBtn.innerHTML = '<span class="send-btn-icon" aria-hidden="true">\u27A4</span>';
-    }
+    sendBtn.classList.toggle('stop', !!active);
+    updateActionButton();
+  }
+
+  function updateImageModeChip() {
+    var chip = $('image-mode-chip');
+    if (!chip) return;
+    chip.hidden = !imageMode;
   }
 
   function stopGeneration() {
@@ -638,7 +659,7 @@ document.addEventListener('DOMContentLoaded', function () {
     btn.className = 'msg-action-btn regenerate-btn';
     btn.type = 'button';
     btn.setAttribute('aria-label', 'Regenerate response');
-    btn.textContent = '\u27F3';
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>';
     btn.addEventListener('click', function () {
       regenerateLast();
     });
@@ -796,6 +817,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var inputEl = $('user-input');
       if (inputEl) inputEl.placeholder = 'Message AskGPT...';
     }
+    updateImageModeChip();
 
     if (useImageGen) {
       await generateImage(chatRef, text, inputMode);
@@ -1343,6 +1365,46 @@ document.addEventListener('DOMContentLoaded', function () {
       if (inputEl) {
         inputEl.placeholder = imageMode ? 'Kaisi image chahiye? Likho...' : 'Message AskGPT...';
       }
+      updateImageModeChip();
+      updateActionButton();
+    });
+  }
+
+  var imageModeChipRemove = $('image-mode-chip-remove');
+  if (imageModeChipRemove) {
+    imageModeChipRemove.addEventListener('click', function () {
+      var imgBtn = $('image-btn');
+      if (imgBtn && imageMode) imgBtn.click();
+    });
+  }
+
+  var composerPlusBtn = $('composer-plus-btn');
+  var composerMenu = $('composer-menu');
+  function closeComposerMenu() {
+    if (!composerMenu || composerMenu.hidden) return;
+    composerMenu.hidden = true;
+    if (composerPlusBtn) composerPlusBtn.setAttribute('aria-expanded', 'false');
+  }
+  if (composerPlusBtn && composerMenu) {
+    composerPlusBtn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      var willOpen = composerMenu.hidden;
+      composerMenu.hidden = !willOpen;
+      composerPlusBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+
+    composerMenu.addEventListener('click', function () {
+      closeComposerMenu();
+    });
+
+    document.addEventListener('click', function (ev) {
+      if (composerMenu.hidden) return;
+      if (composerMenu.contains(ev.target) || composerPlusBtn.contains(ev.target)) return;
+      closeComposerMenu();
+    });
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') closeComposerMenu();
     });
   }
 
@@ -1484,7 +1546,12 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
       if (!input) return;
-      sendMessage(input.value, 'text');
+      if (input.value.trim() || pendingImage) {
+        sendMessage(input.value, 'text');
+      } else {
+        var vcBtn = $('voice-chat-btn');
+        if (vcBtn) vcBtn.click();
+      }
     });
   }
 

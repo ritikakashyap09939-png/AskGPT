@@ -183,8 +183,8 @@ const UI = (function () {
       const copyBtn = document.createElement('button');
       copyBtn.className = 'copy-btn';
       copyBtn.type = 'button';
-      copyBtn.textContent = 'Copy';
       copyBtn.setAttribute('aria-label', 'Copy code');
+      copyBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
       copyBtn.addEventListener('click', function () {
         copyText(rawCode)
           .then(function () {
@@ -233,7 +233,7 @@ const UI = (function () {
     copyBtn.className = 'msg-action-btn';
     copyBtn.type = 'button';
     copyBtn.setAttribute('aria-label', 'Copy message');
-    copyBtn.textContent = '⧉';
+    copyBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
     copyBtn.addEventListener('click', function () {
       let text = '';
       try {
@@ -248,7 +248,7 @@ const UI = (function () {
     speakBtn.className = 'msg-action-btn';
     speakBtn.type = 'button';
     speakBtn.setAttribute('aria-label', 'Read aloud');
-    speakBtn.textContent = '🔊';
+    speakBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>';
     speakBtn.addEventListener('click', function () {
       let text = '';
       try {
