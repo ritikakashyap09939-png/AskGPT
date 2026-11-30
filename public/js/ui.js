@@ -145,6 +145,9 @@ const UI = (function () {
     typingEl = null;
   }
 
+  const COPY_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+  const CHECK_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
   function decorateCodeBlocks(scope) {
     if (!(scope instanceof Element)) return;
 
@@ -184,20 +187,21 @@ const UI = (function () {
       copyBtn.className = 'copy-btn';
       copyBtn.type = 'button';
       copyBtn.setAttribute('aria-label', 'Copy code');
-      copyBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+      copyBtn.innerHTML = COPY_ICON;
       copyBtn.addEventListener('click', function () {
         copyText(rawCode)
           .then(function () {
-            const original = copyBtn.textContent;
-            copyBtn.textContent = 'Copied!';
+            copyBtn.innerHTML = CHECK_ICON + '<span>Copied</span>';
+            copyBtn.classList.add('copied');
             window.setTimeout(function () {
-              copyBtn.textContent = original;
+              copyBtn.innerHTML = COPY_ICON;
+              copyBtn.classList.remove('copied');
             }, 1500);
           })
           .catch(function () {
-            copyBtn.textContent = 'Failed';
+            copyBtn.innerHTML = COPY_ICON + '<span>Failed</span>';
             window.setTimeout(function () {
-              copyBtn.textContent = 'Copy';
+              copyBtn.innerHTML = COPY_ICON;
             }, 1500);
           });
       });
@@ -233,7 +237,7 @@ const UI = (function () {
     copyBtn.className = 'msg-action-btn';
     copyBtn.type = 'button';
     copyBtn.setAttribute('aria-label', 'Copy message');
-    copyBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+    copyBtn.innerHTML = COPY_ICON;
     copyBtn.addEventListener('click', function () {
       let text = '';
       try {
@@ -241,7 +245,18 @@ const UI = (function () {
       } catch (err) {
         text = botMessage.content.textContent;
       }
-      copyText(text || '').catch(function () {});
+      copyText(text || '')
+        .then(function () {
+          copyBtn.innerHTML = CHECK_ICON;
+          copyBtn.classList.add('copied');
+          copyBtn.setAttribute('aria-label', 'Copied');
+          window.setTimeout(function () {
+            copyBtn.innerHTML = COPY_ICON;
+            copyBtn.classList.remove('copied');
+            copyBtn.setAttribute('aria-label', 'Copy message');
+          }, 1500);
+        })
+        .catch(function () {});
     });
 
     const speakBtn = document.createElement('button');

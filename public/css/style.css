@@ -1092,23 +1092,26 @@ html[data-theme="dark"] .theme-toggle-thumb {
 /* Message actions (bot) */
 
 .msg-actions {
-  display: flex.
-  align-items: center.
-  gap: 4px.
-  margin-top: 6px.
-  padding-left: 2px.
-  opacity: 0.
-  transition: opacity var(--transition).
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+  margin-top: 6px;
+  padding-left: 2px;
+  opacity: 0;
+  transition: opacity var(--transition);
 }
 
 .message.bot:hover .msg-actions,
 .msg-actions:focus-within {
-  opacity: 1.
+  opacity: 1;
 }
 
 .msg-action-btn {
-  display: grid;
+  display: inline-grid;
   place-items: center;
+  flex: 0 0 28px;
   width: 28px;
   height: 28px;
   padding: 0;
@@ -1124,6 +1127,11 @@ html[data-theme="dark"] .theme-toggle-thumb {
 .msg-action-btn:hover {
   background: var(--surface-hover);
   color: var(--text);
+}
+
+.msg-action-btn.copied,
+.copy-btn.copied {
+  color: var(--accent);
 }
 
 .msg-action-btn svg {
