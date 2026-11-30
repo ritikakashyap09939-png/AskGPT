@@ -133,6 +133,18 @@ const UI = (function () {
     return dots;
   }
 
+  function showTypingLabel(text) {
+    const bot = addBotMessage();
+    const label = document.createElement('div');
+    label.className = 'typing-label';
+    label.setAttribute('aria-live', 'polite');
+    label.textContent = text;
+    bot.content.appendChild(label);
+    typingEl = label;
+    scrollToBottom();
+    return label;
+  }
+
   function removeTyping() {
     if (typingEl && typingEl.parentNode) {
       const root = typingEl.closest('.message');
@@ -414,6 +426,7 @@ const UI = (function () {
     addUserMessage: addUserMessage,
     addBotMessage: addBotMessage,
     showTyping: showTyping,
+    showTypingLabel: showTypingLabel,
     removeTyping: removeTyping,
     renderMarkdown: renderMarkdown,
     addActions: addActions,

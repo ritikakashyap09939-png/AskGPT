@@ -56,11 +56,19 @@ const ChatStorage = {
 
   /** Load theme: 'light' or 'dark' */
   loadTheme() {
-    return localStorage.getItem(THEME_KEY) || 'light';
+    try {
+      return localStorage.getItem(THEME_KEY) || 'light';
+    } catch (e) {
+      return 'light';
+    }
   },
 
   /** Save theme */
   saveTheme(theme) {
-    localStorage.setItem(THEME_KEY, theme);
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (e) {
+      console.warn('Failed to save theme', e);
+    }
   },
 };

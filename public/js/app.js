@@ -98,6 +98,13 @@ document.addEventListener('DOMContentLoaded', function () {
     return table[lang] || table.en || 'Something went wrong. Please try again.';
   }
 
+  function imageErrorMessage(lastUserText) {
+    var lang = detectMessageLang(lastUserText);
+    if (lang === 'hi') return 'अभी इमेज नहीं बन पा रही, थोड़ी देर बाद कोशिश करो।';
+    if (lang === 'hi-en') return 'Abhi image nahi ban paa rahi, thodi der baad try karo.';
+    return "Image can't be created right now, please try again after some time.";
+  }
+
   function fetchUsage() {
     return fetch('/api/usage', { headers: authHeaders() })
       .then(function (res) {
@@ -165,27 +172,49 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // Image generation keywords for auto-detection
-  var IMAGE_KEYWORDS = [
-    // English
-    'generate image', 'create image', 'draw', 'create a picture', 'make an image',
-    'generate a picture', 'create picture', 'make picture', 'draw a picture',
-    'generate art', 'create art', 'make art', 'draw art', 'paint', 'illustrate',
-    'image of', 'picture of', 'photo of', 'visualize', 'render',
-    // Hindi/Hinglish
-    'image banao', 'photo banao', 'tasveer banao', 'picture banao',
-    'chitra banao', 'drawing banao', 'art banao', 'image banana',
-    'photo banana', 'tasveer banana', 'picture banana',
-    'image kaise banaye', 'photo kaise banaye', 'tasveer kaise banaye',
-    'ek image banao', 'ek photo banao', 'ek tasveer banao',
-  ];
+  // ---- Image handling ----
+  // Main path: the chat model returns a [[IMAGE: ...]] tag (handled while streaming).
+  // Tiny fast path: messages that clearly start with an image command go straight to the route.
+  var IMG_PICTURE_WORDS = ['photo', 'pic', 'picture', 'image', 'tasveer', 'tasvir', 'chitra', 'फोटो', 'तस्वीर', 'इमेज', 'चित्र'];
+  var IMG_REQUEST_WORDS = ['bhej', 'bhejo', 'bhejna', 'dikha', 'dikhao', 'dikhana', 'chahiye', 'de do', 'do', 'banao', 'bana do', 'generate', 'create', 'draw', 'make', 'show', 'send', 'give', 'भेजो', 'भेज', 'दिखाओ', 'चाहिए', 'बनाओ', 'बना', 'दो'];
+  var IMG_STYLE_WORDS = ['realistic', 'cartoon', 'anime', 'painting', 'sketch', '3d', 'oil', 'watercolor', 'digital art', 'style'];
+  var IMG_FAST_PREFIXES = ['generate image', 'image banao', 'photo banao', 'tasveer banao', 'draw image', 'create image'];
 
-  function isImagePrompt(text) {
+  function startsWithImageCommand(text) {
     var value = String(text == null ? '' : text).toLowerCase().trim();
-    for (var i = 0; i < IMAGE_KEYWORDS.length; i += 1) {
-      if (value.indexOf(IMAGE_KEYWORDS[i]) !== -1) return true;
+    for (var i = 0; i < IMG_FAST_PREFIXES.length; i += 1) {
+      if (value.indexOf(IMG_FAST_PREFIXES[i]) === 0) return true;
     }
     return false;
+  }
+
+  function buildImagePrompt(text) {
+    var raw = String(text == null ? '' : text).trim();
+    var lower = raw.toLowerCase();
+    var stop = IMG_PICTURE_WORDS.concat(IMG_REQUEST_WORDS).concat([
+      'a', 'an', 'the', 'of', 'ki', 'ka', 'ke', 'mein', 'में', 'की', 'का', 'के',
+      'mujhe', 'mujko', 'ek', 'एक', 'please', 'kindly', 'for', 'to', 'me', 'you', 'us'
+    ]);
+    var tokens = raw.split(/\s+/);
+    var kept = [];
+    for (var i = 0; i < tokens.length; i += 1) {
+      var clean = tokens[i].toLowerCase().replace(/[?.!,।]/g, '');
+      if (!clean) continue;
+      if (stop.indexOf(clean) !== -1) continue;
+      kept.push(tokens[i].replace(/[?.!,।]/g, ''));
+    }
+    var subject = kept.join(' ').trim();
+    if (!subject) subject = raw;
+
+    var hasStyle = false;
+    for (var j = 0; j < IMG_STYLE_WORDS.length; j += 1) {
+      if (lower.indexOf(IMG_STYLE_WORDS[j]) !== -1) { hasStyle = true; break; }
+    }
+    var photoish = lower.indexOf('photo') !== -1 || lower.indexOf('pic') !== -1 || lower.indexOf('फोटो') !== -1;
+
+    var out = 'a realistic, high quality photo of ' + subject;
+    if (photoish && !hasStyle) out += ', natural lighting';
+    return out;
   }
 
   // ---------------------- Auth / storage ----------------------
@@ -789,6 +818,9 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
       activeId = activeChat.id;
+      if (activeChat && !findChat(activeChat.id)) {
+        chats.unshift(activeChat);
+      }
     }
 
     var chatRef = activeChat;
@@ -805,7 +837,7 @@ document.addEventListener('DOMContentLoaded', function () {
     UI.scrollToBottom();
 
     // Determine if this should be an image generation request
-    var useImageGen = imageMode || isImagePrompt(text);
+    var useImageGen = imageMode || startsWithImageCommand(text);
     // Reset image mode after use (toggle is one-shot)
     if (imageMode) {
       imageMode = false;
@@ -820,7 +852,7 @@ document.addEventListener('DOMContentLoaded', function () {
     updateImageModeChip();
 
     if (useImageGen) {
-      await generateImage(chatRef, text, inputMode);
+      await generateImage(chatRef, buildImagePrompt(text), inputMode);
       return;
     }
 
@@ -857,7 +889,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     var lastUserText = prompt;
 
-    UI.showTyping();
+    UI.showTypingLabel('Image ban rahi hai...');
     UI.scrollToBottom();
 
     var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -882,13 +914,13 @@ document.addEventListener('DOMContentLoaded', function () {
         } catch (err) {
           errorBody = {};
         }
-        handleError(errorBody.error || 'SERVER_ERROR', lastUserText, errorBody);
+        handleImageError(errorBody.error || 'SERVER_ERROR', lastUserText, errorBody);
         return;
       }
 
       var data = await response.json();
       if (data.error) {
-        handleError(data.error, lastUserText, data);
+        handleImageError(data.error, lastUserText, data);
         return;
       }
 
@@ -943,7 +975,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       if (!aborted) {
         var code = (err && err.code) || 'SERVER_ERROR';
-        handleError(code, lastUserText, {});
+        handleImageError(code, lastUserText, {});
       }
     } finally {
       sending = false;
@@ -1061,8 +1093,26 @@ document.addEventListener('DOMContentLoaded', function () {
       return bot;
     }
 
-    function finalize(replyText, speak) {
+    async function finalize(replyText, speak) {
       UI.removeTyping();
+
+      var imageMatch = String(replyText == null ? '' : replyText).match(/^\s*\[\[IMAGE:\s*([\s\S]+?)\]\]\s*$/);
+      if (imageMatch) {
+        var imagePrompt = imageMatch[1].trim();
+        // Remove the bot bubble that streamed the tag (if any).
+        if (bot && bot.root && bot.root.parentNode) {
+          bot.root.parentNode.removeChild(bot.root);
+        }
+        bot = null;
+        added = false;
+        lastFailedUserMessage = null;
+        UI.scrollToBottom();
+        // Allow generateImage to run (it manages its own sending/stop state).
+        sending = false;
+        abortController = null;
+        await generateImage(chatRef, imagePrompt, inputMode);
+        return;
+      }
 
       if (replyText) {
         chatRef.messages.push({ role: 'assistant', content: replyText });
@@ -1132,8 +1182,13 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             if (typeof event.chunk === 'string') {
-              ensureBot();
               full += event.chunk;
+              // While an [[IMAGE: ...]] tag is being streamed, keep it hidden.
+              if (/^\s*\[\[/.test(full)) {
+                UI.scrollToBottom();
+                return;
+              }
+              ensureBot();
               UI.renderMarkdown(bot.content, full);
               UI.scrollToBottom();
             }
@@ -1194,14 +1249,14 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       ensureBot();
-      finalize(full, true);
+      await finalize(full, true);
     } catch (err) {
       var aborted = (err && (err.name === 'AbortError' || err.code === 'ABORT_ERR')) ||
         (controller && controller.signal && controller.signal.aborted);
 
       if (aborted) {
         lastFailedUserMessage = null;
-        finalize(full, false);
+        await finalize(full, false);
       } else {
         var code = (err && err.code) || 'SERVER_ERROR';
         handleError(code, lastUserText);
@@ -1219,6 +1274,31 @@ document.addEventListener('DOMContentLoaded', function () {
         removeRegenerateButtons();
       }
     }
+  }
+
+  function handleImageError(code, lastUserText, errorBody) {
+    UI.removeTyping();
+
+    if (code === 'IMAGE_UNAVAILABLE' || code === 'DAILY_LIMIT') {
+      var bot = UI.addBotMessage();
+      bot.content.textContent = imageErrorMessage(lastUserText);
+      UI.scrollToBottom();
+
+      if (code === 'DAILY_LIMIT') {
+        var sendBtn = $('send-btn');
+        var inputEl = $('user-input');
+        if (sendBtn) sendBtn.disabled = true;
+        if (inputEl) inputEl.disabled = true;
+        if (errorBody && errorBody.resetAt) {
+          usageData = usageData || {};
+          usageData.resetAt = errorBody.resetAt;
+          updateUsageDisplay();
+        }
+      }
+      return;
+    }
+
+    handleError(code, lastUserText, errorBody);
   }
 
   function handleError(code, lastUserText, errorBody) {

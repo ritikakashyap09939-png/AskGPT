@@ -1161,7 +1161,13 @@ html[data-theme="dark"] .theme-toggle-thumb {
 }
 
 .typing-dots span:nth-child(3) {
-  animation-delay: 0.3s.
+  animation-delay: 0.3s;
+}
+
+.typing-label {
+  color: var(--muted);
+  font-size: 14px;
+  font-style: italic;
 }
 
 /* Image zoom overlay */
