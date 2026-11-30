@@ -6,6 +6,7 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
+const compression = require('compression');
 const path = require('path');
 const mongoose = require('mongoose');
 
@@ -52,6 +53,9 @@ app.use(cors(allowedOrigin ? { origin: allowedOrigin } : { origin: false }));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
+// Compression for JSON/HTML/SVG responses
+app.use(compression());
+
 // Global rate limiter
 const globalLimiter = rateLimit({
   windowMs: 60000,
@@ -87,8 +91,33 @@ app.get('/api/config', (req, res) => {
   });
 });
 
-// Catch-all: serve index.html for SPA
-app.get('*', (req, res) => {
+// SEO: robots.txt and sitemap.xml (before the SPA catch-all)
+const SITE_URL = String(process.env.SITE_URL || process.env.APP_URL || `http://localhost:${PORT}`).replace(/\/+$/, '');
+
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain').send(
+    `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
+  );
+});
+
+app.get('/sitemap.xml', (req, res) => {
+  const lastmod = new Date().toISOString().slice(0, 10);
+  res.type('application/xml').send(
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    `  <url>\n` +
+    `    <loc>${SITE_URL}/</loc>\n` +
+    `    <lastmod>${lastmod}</lastmod>\n` +
+    `    <changefreq>weekly</changefreq>\n` +
+    `    <priority>1.0</priority>\n` +
+    `  </url>\n` +
+    `</urlset>\n`
+  );
+});
+
+// Catch-all: serve index.html for SPA routes only (never for files with an extension)
+app.get('*', (req, res, next) => {
+  if (path.extname(req.path)) return next();
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 

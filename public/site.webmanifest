@@ -1,0 +1,20 @@
+{
+  "name": "AskGPT",
+  "short_name": "AskGPT",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#6d5bd0",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
